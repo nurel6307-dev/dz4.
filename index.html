@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 15 Pro ULTRA — X-Store</title>
+    <link rel="stylesheet" href="syle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo"><i class="fab fa-apple"></i> X-Store</a>
+            <div class="nav__menu">
+                <a href="#hero">Обзор</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#compare">Сравнить</a>
+                <a href="#access">Аксессуары</a>
+            </div>
+            <div class="nav__actions">
+                <div class="nav__actions">
+    <div class="search-wrapper">
+        <input type="text" id="site-search" placeholder="Поиск модели..." oninput="handleSearch()">
+        <button class="icon-btn"><i class="fas fa-search"></i></button>
+        <div id="search-results" class="search-results-dropdown"></div>
+    </div>
+    </div>
+
+<div id="login-modal" class="cart-modal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h3>Вход в систему</h3>
+            <button class="close-modal" onclick="toggleLogin()">&times;</button>
+        </div>
+        <form class="newsletter__form" style="flex-direction: column; padding: 20px;" onsubmit="handleLogin(event)">
+            <input type="email" placeholder="Email" required style="width: 100%; margin-bottom: 10px;">
+            <input type="password" placeholder="Пароль" required style="width: 100%; margin-bottom: 20px;">
+            <button type="submit" class="btn-primary">Войти</button>
+        </form>
+    </div>
+</div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="container hero__grid">
+                <div class="hero__text animate-left">
+                    <span class="badge">Exclusive 2024</span>
+                    <h1>iPhone 15 Pro <span class="highlight">Ultra</span></h1>
+                    <p>Почувствуй мощь титана и скорость света с чипом A17 Pro. Создан для тех, кто не приемлет компромиссов.</p>
+                    <div class="hero__price">От $999 <span class="old-price">$1199</span></div>
+                    
+                    <div class="hero__btns">
+                        <button class="btn-primary" onclick="addToCart('iPhone 15 Pro Ultra', 999)"><i class="fas fa-cart-plus"></i> В корзину</button>
+                        <button class="btn-secondary" onclick="scrollToSection('compare')">Подробнее</button>
+                    </div>
+                </div>
+                <div class="hero__visual animate-right">
+                    <div class="glow-effect">
+                        <img id="main-product-img" src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-naturaltitanium?wid=512&fmt=p-jpg" alt="iPhone">
+                    </div>
+                    <div class="color-picker">
+                        <div class="color-dot titanium active" onclick="changeColor('natural', 'Натуральный титан', this)" title="Натуральный титан"></div>
+                        <div class="color-dot blue" onclick="changeColor('blue', 'Синий титан', this)" title="Синий титан"></div>
+                        <div class="color-dot black" onclick="changeColor('black', 'Черный титан', this)" title="Черный титан"></div>
+                        <div class="color-dot white" onclick="changeColor('white', 'Белый титан', this)" title="Белый титан"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery container animate-on-scroll">
+            <div class="section-title">
+                <h2>Мгновения в <span class="highlight">Титане</span></h2>
+                <p>Исследуй детали дизайна и возможности камеры</p>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-item item-1" style="background-image: url('https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=600&auto=format&fit=crop');">
+                    <div class="bento-overlay"><h3>Камера 48 Мп</h3></div>
+                </div>
+                <div class="bento-item item-2">
+                    <i class="fas fa-microchip fa-3x highlight"></i>
+                    <h3>A17 Pro Chip</h3>
+                    <p>Тесты показывают рост производительности на 20%</p>
+                </div>
+                <div class="bento-item item-3" style="background-image: url('https://images.unsplash.com/photo-1695048133182-e64e1e812d8a?q=80&w=600&auto=format&fit=crop');">
+                     <div class="bento-overlay"><h3>Титановая рамка</h3></div>
+                </div>
+                <div class="bento-item item-4">
+                    <button class="btn-primary">Смотреть все фото</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="compare" class="compare container animate-on-scroll">
+            <div class="section-title">
+                <h2>Сравнение цен и <span class="highlight">версий</span></h2>
+            </div>
+            <div class="compare__table-wrapper">
+                <table class="compare__table">
+                    <thead>
+                        <tr>
+                            <th>Модель</th>
+                            <th>Память</th>
+                            <th>Цена</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>iPhone 15 Pro</td>
+                            <td>
+                                <select onchange="updateRowPrice(this, 999)">
+                                    <option value="128">128 ГБ</option>
+                                    <option value="256">256 ГБ (+100$)</option>
+                                </select>
+                            </td>
+                            <td class="row-price">$999</td>
+                            <td><button class="table-btn" onclick="addToCart('iPhone 15 Pro (128GB)', 999)">Добавить</button></td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td>iPhone 15 Pro Ultra</td>
+                            <td>
+                                <select onchange="updateRowPrice(this, 1199)">
+                                    <option value="256">256 ГБ</option>
+                                    <option value="512">512 ГБ (+200$)</option>
+                                    <option value="1024">1 ТБ (+400$)</option>
+                                </select>
+                            </td>
+                            <td class="row-price">$1199</td>
+                            <td><button class="table-btn active" onclick="addToCartFromTable(this)">Добавить</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="access" class="accessories container animate-on-scroll">
+            <div class="section-title">
+                <h2>Pro <span class="highlight">Аксессуары</span></h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MTJY3?wid=200&fmt=p-jpg" alt="Case">
+                    <h4>FineWoven Case</h4>
+                    <p class="price">$59</p>
+                    <button class="btn-sm" onclick="addToCart('FineWoven Case', 59)">Купить</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MQD83?wid=200&fmt=p-jpg" alt="AirPods">
+                    <h4>AirPods Pro 2</h4>
+                    <p class="price">$249</p>
+                    <button class="btn-sm" onclick="addToCart('AirPods Pro 2', 249)">Купить</button>
+                </div>
+                 <div class="product-card">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MHXH3?wid=200&fmt=p-jpg" alt="MagSafe">
+                    <h4>MagSafe Charger</h4>
+                    <p class="price">$39</p>
+                    <button class="btn-sm" onclick="addToCart('MagSafe Charger', 39)">Купить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="container newsletter__content animate-on-scroll">
+                <h2>Будь в курсе <span class="highlight">скидок</span></h2>
+                <p>Оставь Email и получи промокод на $50</p>
+                <form class="newsletter__form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="твоя-почта@mail.com" required>
+                    <button type="submit" class="btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="#" class="nav__logo"><i class="fab fa-apple"></i> X-Store</a>
+                <p>Лучшие цены на технику Apple в твоем городе.</p>
+            </div>
+            <div class="footer__links">
+                <h4>Разделы</h4>
+                <a href="#hero">Обзор</a>
+                <a href="#compare">Цены</a>
+            </div>
+            <div class="footer__social">
+                <h4>Мы в сети</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2024 X-Store Digital Inc. Not affiliated with Apple Inc.</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Твоя Корзина</h3>
+                <button class="close-modal" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items-list">
+                <p class="empty-cart-text">Корзина пока пуста...</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">Итого: <span class="highlight">$<span id="total-price">0</span></span></div>
+                <button class="btn-checkout" onclick="checkout()"><i class="fas fa-credit-card"></i> Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
